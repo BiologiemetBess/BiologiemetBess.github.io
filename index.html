@@ -29,7 +29,10 @@ table{border-collapse:collapse;width:100%;margin:12px 0 0;font-variant-numeric:t
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
 th{font-weight:500;color:var(--muted);font-size:14px}
 td:first-child{font-weight:600}
-.sentence{background:var(--card);border-left:4px solid var(--branch);padding:12px 14px;margin:16px 0 0;border-radius:0}
+.sentence{background:var(--card);border-left:4px solid var(--branch);padding:12px 14px;margin:8px 0 0;border-radius:0}
+details.check{margin:16px 0 0}
+details.check summary{cursor:pointer;font-weight:600;color:var(--branch);padding:8px 0;min-height:32px}
+details.check summary:focus-visible{outline:3px solid var(--branch);outline-offset:4px;border-radius:6px}
 svg{display:block;width:100%;height:auto}
 .band{fill:none}
 .band.main{stroke:var(--main-soft);stroke-width:20}
@@ -48,7 +51,7 @@ svg{display:block;width:100%;height:auto}
 
 <div class="control">
 <label for="n">Aantal takken</label>
-<input type="range" id="n" min="1" max="10" value="1" step="1" aria-describedby="uitleg">
+<input type="range" id="n" min="1" max="10" value="1" step="1">
 <output id="nOut" for="n">1</output>
 </div>
 
@@ -59,7 +62,10 @@ svg{display:block;width:100%;height:auto}
 <tr><td id="rowLabel">Takken samen</td><td id="areaCell"></td><td id="speedCell"></td></tr>
 </tbody>
 </table>
-<p class="sentence" id="uitleg" aria-live="polite"></p>
+<details class="check">
+<summary>Toon uitleg</summary>
+<p class="sentence" id="uitleg"></p>
+</details>
 
 <h2>Van boven gezien</h2>
 <svg id="top" viewBox="0 0 640 250" role="img" aria-label="Bovenaanzicht van een rivier die zich splitst in takken en weer samenkomt"></svg>
